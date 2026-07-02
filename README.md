@@ -62,7 +62,6 @@ erDiagram
         INTEGER month
         INTEGER quarter
         INTEGER year
-        INTEGER year_iso
         VARCHAR season
         BOOLEAN is_weekend
         BOOLEAN is_holiday
