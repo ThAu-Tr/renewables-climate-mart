@@ -280,6 +280,6 @@ The DuckDB database contains the complete Renewables-Climate Mart and can be que
 
 The Renewables-Climate Mart was originally developed as a demonstration dataset for a Retrieval-Augmented Generation (RAG) based Natural Language Interface to Databases (NLIDB), designed and evaluated as part of my master's thesis.
 
-The accompanying project presentation documents the architecture, functionality and evaluation of the research prototype and provides interactive versions of selected analytical examples.
+Following the completion of the research project, the cloud infrastructure required to operate the prototype is no longer maintained. The accompanying project presentation documents the architecture, functionality and evaluation of the research prototype and provides interactive versions of selected analytical examples.
 
 [Master's Thesis – Project Presentation](https://rag-nlidb.streamlit.app/)
