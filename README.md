@@ -54,8 +54,6 @@ SMARD generation profiles cover the four German transmission system operator (TS
 
 ## Data Model
 
-## Data Model
-
 The data mart follows a dimensional modelling approach, consisting of five dimension tables and two fact tables.
 
 ```mermaid
@@ -234,14 +232,6 @@ The resulting dataset supports exploratory and analytical use cases but does not
 | Pandas | Data processing |
 | Plotly | Analytical visualization |
 
-## Project Background
-
-The Renewables-Climate Mart was originally developed as a demonstration dataset for a Retrieval-Augmented Generation (RAG) based Natural Language Interface to Databases (NLIDB), designed and evaluated as part of my master's thesis.
-
-The accompanying project presentation documents the architecture, functionality and evaluation of the research prototype and provides interactive versions of selected analytical examples.
-
-[Master's Thesis – Project Presentation](https://rag-nlidb.streamlit.app/)
-
 ## Requirements
 
 Install the required packages:
@@ -285,3 +275,11 @@ database/
 ```
 
 The DuckDB database contains the complete Renewables-Climate Mart and can be queried directly using DuckDB, Python, BI tools, or natural-language-to-SQL systems.
+
+## Project Background
+
+The Renewables-Climate Mart was originally developed as a demonstration dataset for a Retrieval-Augmented Generation (RAG) based Natural Language Interface to Databases (NLIDB), designed and evaluated as part of my master's thesis.
+
+The accompanying project presentation documents the architecture, functionality and evaluation of the research prototype and provides interactive versions of selected analytical examples.
+
+[Master's Thesis – Project Presentation](https://rag-nlidb.streamlit.app/)
