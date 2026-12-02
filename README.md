@@ -1,19 +1,62 @@
 # Renewables-Climate Mart
 
-A synthetic renewable energy data mart for Germany combining renewable generation assets, estimated electricity generation, and weather observations. 
+The Renewables-Climate Mart is an analytical data mart modelling the renewable energy generation portfolio of a German energy provider using publicly available data.
 
-The project builds a star-schema data mart in DuckDB using publicly available data sources, including the German Market Master Data Register (MaStR), SMARD, and Open-Meteo. The resulting dataset can be used for analytical workloads, dashboards and natural-language-to-SQL systems.
+The project integrates corporate structures, renewable energy assets, historical electricity generation profiles and regional weather observations into a dimensional data model implemented in DuckDB.
 
-## Related Project
+It provides a unified data foundation for analysing:
 
-This data mart serves as one of the demonstration datasets for a Retrieval-Augmented Generation (RAG) based Natural Language Interface to Databases (NLIDB) developed as part of my master's thesis.
+- Portfolio composition and development
+- Installed generation capacity and geographic distribution
+- Electricity generation across energy sources and time periods
+- Relationships between electricity generation, installed capacity and weather conditions
 
-Live Demo:
-https://rag-nlidb.streamlit.app/
+The portfolio is based on publicly available corporate information from enercity and its associated companies. For analytical purposes, the portfolio is represented under the fictional company name "Electricville".
+
+While the underlying asset and weather information is derived from publicly available sources, asset-level electricity generation figures are modelled rather than directly measured. This is an independent project and is not affiliated with enercity.
+
+## Analytical Examples
+
+### Geographic Distribution of Generation Capacity
+
+Analysis of installed generation capacity across Germany by energy source, operator and geographic location.
+
+![Generation Capacity Map](images/example_capacity_map.png)
+
+The analysis combines asset, company, energy source and geographic dimensions to illustrate the regional distribution of renewable generation assets and their installed capacities.
+
+### Renewable Energy Mix
+
+Analysis of the annual electricity generation mix across wind, solar, biomass and hydropower.
+
+![Renewable Energy Mix](images/example_energy_mix.png)
+
+### Year-over-Year Generation Development
+
+Comparison of monthly electricity generation between 2024 and 2025 across individual energy sources, including absolute and relative growth.
+
+![YoY Generation Development](images/example_yoy_generation.png)
+
+## Data Sources
+
+The data mart combines publicly available information from four sources.
+
+| Source | Data | Purpose |
+|---|---|---|
+| [enercity Annual Report 2024](https://www.enercity.de/konzern/downloads/enercity-konzernabschluss-2024.pdf), [enercity Annual Report 2025](https://www.enercity.de/konzern/downloads/enercity-konzernabschluss-2025.pdf) | Subsidiaries, associated companies and annual generation figures | Definition of the renewable energy portfolio |
+| German Market Master Data Register (MaStR) | Generation assets, installed capacity, commissioning dates and operators | Asset and company master data |
+| SMARD | Historical electricity generation by energy source and TSO region | Modelling daily electricity generation |
+| Open-Meteo | Temperature, wind speed, solar radiation and surface pressure | Calculation of regional weather indicators |
+
+The MaStR data is based on the export dated 2026-01-01.
+
+SMARD generation profiles cover the four German transmission system operator (TSO) regions: 50Hertz, Amprion, TenneT and TransnetBW.
 
 ## Data Model
 
-The mart follows a star-schema design with five dimensions and two fact tables.
+## Data Model
+
+The data mart follows a dimensional modelling approach, consisting of five dimension tables and two fact tables.
 
 ```mermaid
 erDiagram
@@ -95,55 +138,20 @@ erDiagram
 
 ### Dimensions
 
-* `dim_company_h`
-* `dim_area_h`
-* `dim_energy_source_h`
-* `dim_date`
-* `dim_asset`
+| Table | Description |
+|---|---|
+| `dim_company_h` | Corporate and operator hierarchy |
+| `dim_area_h` | Geographic locations and TSO regions |
+| `dim_energy_source_h` | Classification of energy sources |
+| `dim_date` | Calendar and time-related attributes |
+| `dim_asset` | Renewable generation assets and their installed capacities |
 
 ### Fact Tables
 
-* `fact_generation_daily`
-* `fact_weather_daily`
-
-## Example Analysis
-
-The following analysis was generated from the Renewables-Climate Mart using the related NLIDB prototype.
-
-**Question**
-
-> Map the generation capacity across Germany. Summarize the portfolio by energy source, operator and city. Ensure TSO regions, GPS coordinates and asset counts are included for regional clustering.
-
-**Result**
-
-The query aggregates installed generation capacity from the asset dimension and combines it with company, energy source and geographic area information. The result is visualized by location and energy source to show the regional structure of the renewable portfolio.
-
-![Generation Capacity Map](images/example_capacity_map.png)
-
-## Data Sources
-
-### Renewable Energy Assets
-
-* German Market Master Data Register (MaStR)
-* Export date: 2026-01-01
-* Used to derive renewable generation assets, installed capacities, operators, and geographic attributes
-
-### Electricity Generation Profiles
-
-* SMARD
-* Actual electricity generation by energy source
-* Daily aggregation level
-* TSO regions: 50Hertz, Amprion, TenneT, and TransnetBW
-* Used as generation profiles for distributing annual portfolio generation targets
-
-### Weather Data
-
-* Open-Meteo Archive API
-* Temperature (2 m)
-* Wind Speed (100 m)
-* Shortwave Radiation
-* Surface Pressure
-* Used to derive daily weather indicators for renewable generation analysis
+| Table | Granularity | Measures |
+|---|---|---|
+| `fact_generation_daily` | Asset per day | Estimated electricity generation (MWh) |
+| `fact_weather_daily` | Geographic area per day | Temperature, wind power density and solar irradiation |
 
 ## Project Structure
 
@@ -166,29 +174,73 @@ database/
 
 ## ETL Pipeline
 
-### 01 – Extract Renewable Electricity Generation Units from MaStR
+The ETL pipeline consists of five processing stages, implemented as Jupyter Notebooks.
 
-Extracts renewable electricity generation units and relevant market actors from the MaStR export.
+```mermaid
+flowchart TD
+    A[Corporate Annual Report] --> E
+    B[MaStR] --> E
+    E[01 - Extract Renewable Assets] --> F[02 - Build Dimension Tables]
+    C[SMARD] --> G
+    D[Open-Meteo] --> H
+    A --> G
+    F --> G[03 - Build Generation Fact Table]
+    F --> H[04 - Build Weather Fact Table]
+    F --> I
+    G --> I[05 - Load and Validate]
+    H --> I
+    I --> J[(DuckDB Data Mart)]
+```
+
+### 01 – Extract Renewable Electricity Generation Units
+
+Extracts relevant renewable electricity generation units and market actors from the MaStR export based on the defined corporate portfolio.
 
 ### 02 – Build Dimension Tables
 
-Creates the company, area, energy source, date, and asset dimensions used throughout the data mart.
+Transforms and harmonizes the extracted data to create the company, area, energy source, date and asset dimensions.
 
 ### 03 – Build Daily Generation Fact Table
 
-Generates daily asset-level electricity generation estimates using installed capacity, annual generation targets, and TSO-specific generation profiles.
+Models daily asset-level electricity generation using installed capacity, commissioning dates, annual generation targets and TSO-specific generation profiles.
 
 ### 04 – Build Weather Fact Table
 
-Retrieves weather observations from Open-Meteo and aggregates hourly observations into daily weather indicators.
+Retrieves historical weather observations from Open-Meteo and aggregates hourly observations into daily weather indicators.
 
 ### 05 – Load Mart to DuckDB
 
-Creates the star schema in DuckDB, loads all dimensions and fact tables, validates the resulting mart, and stores the final database instance.
+Creates the dimensional schema in DuckDB, loads all dimension and fact tables, validates the resulting data mart and stores the final database instance.
 
-## Reproducibility
+## Modelling Assumptions and Limitations
 
-A fixed random seed is used during asset-level generation allocation to ensure reproducible results across notebook executions. Running the pipeline multiple times with the same source data will therefore produce identical outputs.
+The data mart combines observed source data with modelled electricity generation figures.
+
+- Generation asset characteristics are derived from publicly available master data.
+- Daily asset-level electricity generation is estimated using annual generation targets, installed capacities and regional generation profiles.
+- Weather indicators are calculated from historical meteorological observations.
+- A fixed random seed is used during asset-level generation allocation to ensure reproducibility.
+
+The resulting dataset supports exploratory and analytical use cases but does not represent actual measured electricity generation or operational performance at asset level.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Data extraction and transformation |
+| SQL | Data modelling and analytical queries |
+| DuckDB | Analytical database |
+| Jupyter Notebooks | ETL development and documentation |
+| Pandas | Data processing |
+| Plotly | Analytical visualization |
+
+## Project Background
+
+The Renewables-Climate Mart was originally developed as a demonstration dataset for a Retrieval-Augmented Generation (RAG) based Natural Language Interface to Databases (NLIDB), designed and evaluated as part of my master's thesis.
+
+The accompanying project presentation documents the architecture, functionality and evaluation of the research prototype and provides interactive versions of selected analytical examples.
+
+[Master's Thesis – Project Presentation](https://rag-nlidb.streamlit.app/)
 
 ## Requirements
 
