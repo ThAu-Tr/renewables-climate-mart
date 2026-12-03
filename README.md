@@ -56,6 +56,8 @@ The MaStR data is based on the export dated 2026-01-01.
 
 SMARD generation profiles cover the four German transmission system operator (TSO) regions: 50Hertz, Amprion, TenneT and TransnetBW.
 
+A supplementary geographic reference dataset (`cities_with_tso_and_coords.csv`) was generated with the assistance of Google Gemini to assign federal states and TSO regions and to substitute missing MaStR coordinates with city-level coordinates. The generated geographic information has not been independently validated.
+
 ### Data Licensing and Attribution
 
 - **[Marktstammdatenregister](https://www.marktstammdatenregister.de/MaStR/Datendownload)** – Bundesnetzagentur, Datenlizenz Deutschland – Namensnennung – Version 2.0.
@@ -194,15 +196,16 @@ flowchart TD
     A[Corporate Annual Report] --> E
     B[MaStR] --> E
     E[01 - Extract Renewable Assets] --> F[02 - Build Dimension Tables]
+    K[Geographic Reference Data] --> F
     C[SMARD] --> G
     D[Open-Meteo] --> H
     A --> G
     F --> G[03 - Build Generation Fact Table]
     F --> H[04 - Build Weather Fact Table]
     F --> I
-    G --> I[05 - Load and Validate]
+    G --> I
     H --> I
-    I --> J[(DuckDB Data Mart)]
+    I[05 - Load and Validate] --> J[(DuckDB Data Mart)]
 ```
 
 ### 01 – Extract Renewable Electricity Generation Units
@@ -211,7 +214,7 @@ Extracts relevant renewable electricity generation units and market actors from 
 
 ### 02 – Build Dimension Tables
 
-Transforms and harmonizes the extracted data to create the company, area, energy source, date and asset dimensions.
+Transforms and harmonizes the extracted data to create the company, area, energy source, date and asset dimensions. A supplementary geographic reference dataset is used to enrich location attributes and substitute missing coordinates.
 
 ### 03 – Build Daily Generation Fact Table
 
