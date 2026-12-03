@@ -23,7 +23,7 @@ Analysis of installed generation capacity across Germany by energy source, opera
 
 ![Generation Capacity Map](images/example_capacity_map.png)
 
-The analysis combines asset, company, energy source and geographic dimensions to illustrate the regional distribution of renewable generation assets and their installed capacities.
+**Key Insight:** The portfolio exhibits distinct regional clusters, with the largest installed wind energy capacities concentrated in northern and eastern Germany. Biomass and solar installations complement the portfolio through a broader geographic distribution.
 
 ### Renewable Energy Mix
 
@@ -31,11 +31,15 @@ Analysis of the annual electricity generation mix across wind, solar, biomass an
 
 ![Renewable Energy Mix](images/example_energy_mix.png)
 
+**Key Insight:** Wind energy (55.2%) and biomass (42.2%) account for approximately 97% of the modelled renewable electricity generation in 2025. Despite its growing contribution, solar energy remains a relatively small component of the generation mix.
+
 ### Year-over-Year Generation Development
 
 Comparison of monthly electricity generation between 2024 and 2025 across individual energy sources, including absolute and relative growth.
 
 ![YoY Generation Development](images/example_yoy_generation.png)
+
+**Key Insight:** Total modelled renewable electricity generation increased by 17.1% between 2024 and 2025. Biomass accounted for the largest absolute increase (+325 GWh), while solar energy recorded the strongest relative growth (+108.7%). Wind energy generation declined slightly (-1.3%) and exhibited substantial monthly fluctuations.
 
 ## Data Sources
 
@@ -162,20 +166,23 @@ erDiagram
 ## Project Structure
 
 ```text
-notebooks/
-├── 01_extract_renewable_assets_from_mastr.ipynb
-├── 02_build_dimension_tables.ipynb
-├── 03_build_generation_fact_table.ipynb
-├── 04_build_weather_fact_table.ipynb
-└── 05_load_mart_to_duckdb.ipynb
-
-data/
-├── raw/
-├── interim/
-└── processed/
-
-database/
-└── renewables_climate_mart.duckdb
+.
+├── notebooks/
+│   ├── 01_extract_renewable_genUnits_from_mastr.ipynb
+│   ├── 02_build_dimension_tables.ipynb
+│   ├── 03_build_generation_fact_table.ipynb
+│   ├── 04_build_weather_fact_table.ipynb
+│   └── 05_load_mart_to_duckdb.ipynb
+├── data/
+│   ├── raw/
+│   ├── interim/
+│   └── processed/
+├── database/
+│   └── renewables_climate_mart.duckdb
+├── images/
+├── run_pipeline.py
+├── run_full_pipeline.py
+└── requirements.txt
 ```
 
 ## ETL Pipeline
