@@ -52,6 +52,14 @@ The MaStR data is based on the export dated 2026-01-01.
 
 SMARD generation profiles cover the four German transmission system operator (TSO) regions: 50Hertz, Amprion, TenneT and TransnetBW.
 
+### Data Licensing and Attribution
+
+- **[Marktstammdatenregister](https://www.marktstammdatenregister.de/MaStR/Datendownload)** – Bundesnetzagentur, Datenlizenz Deutschland – Namensnennung – Version 2.0.
+- **[SMARD](https://www.smard.de/home/datennutzung)** – Bundesnetzagentur, Creative Commons Attribution 4.0 International (CC BY 4.0).
+- **[Open-Meteo](https://open-meteo.com/en/license)** – Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+The source data has been filtered, transformed, combined and partially aggregated for analytical purposes. Asset-level electricity generation figures have been modelled and do not represent actual measured generation.
+
 ## Data Model
 
 The data mart follows a dimensional modelling approach, consisting of five dimension tables and two fact tables.
