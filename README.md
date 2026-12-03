@@ -248,7 +248,6 @@ The resulting dataset supports exploratory and analytical use cases but does not
 | DuckDB | Analytical database |
 | Jupyter Notebooks | ETL development and documentation |
 | Pandas | Data processing |
-| Plotly | Analytical visualization |
 
 ## Requirements
 
