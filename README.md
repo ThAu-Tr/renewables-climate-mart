@@ -15,6 +15,14 @@ The portfolio is based on publicly available corporate information from enercity
 
 While the underlying asset and weather information is derived from publicly available sources, asset-level electricity generation figures are modelled rather than directly measured. This is an independent project and is not affiliated with enercity.
 
+## Project Scope
+
+The Renewables-Climate Mart was developed as a small-scale data engineering project with a short development cycle. Its purpose was to revisit dimensional data modelling concepts and provide a demonstration dataset for a research prototype of a natural language database interface (NLIDB).
+
+The ETL pipeline is implemented using Jupyter Notebooks and automated through Papermill, enabling rapid development, transparent documentation and reproducible processing of a defined historical dataset.
+
+The focus is on data integration, dimensional modelling and analytical processing rather than continuous data ingestion, incremental loading and production-oriented orchestration.
+
 ## Analytical Examples
 
 ### Geographic Distribution of Generation Capacity
